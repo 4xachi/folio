@@ -38,7 +38,7 @@ const buildProjectSection = (templateCheerio, set, setIndex) => {
 
     const title = `
     <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="home__projects__project__link">
-      <h1 class="home__projects__project__title"
+      <h2 class="home__projects__project__title"
           data-scroll=""
           data-scroll-direction="horizontal"
           data-scroll-speed="${scrollSpeed}">
@@ -50,7 +50,7 @@ const buildProjectSection = (templateCheerio, set, setIndex) => {
             ${project.title}
           </div>
         </span>
-      </h1>
+      </h2>
     </a>`;
 
     const button = `

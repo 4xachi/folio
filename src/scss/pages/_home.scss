@@ -99,7 +99,9 @@
         line-height: 0.9;
         color: $col-boulder;
 
-        h1 {
+        h1,
+        .hero__title__heading,
+        .hero__title__mobile {
           &.desktop {
             @include media("<=phone") {
               display: none;
