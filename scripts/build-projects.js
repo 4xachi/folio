@@ -1,7 +1,8 @@
 const projectData = require("../src/public/project-data.json");
 
-const set1 = projectData.slice(0, 2);
-const set2 = projectData.slice(2, projectData.length);
+const midpoint = Math.ceil(projectData.length / 2);
+const set1 = projectData.slice(0, midpoint);
+const set2 = projectData.slice(midpoint);
 const sets = [set1, set2];
 
 const buildProjectSection = (templateCheerio, set, setIndex) => {
