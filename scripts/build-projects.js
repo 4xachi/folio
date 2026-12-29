@@ -37,8 +37,8 @@ const buildProjectSection = (templateCheerio, set, setIndex) => {
       ${labelInner}
     </div>`;
 
-    const title = `
-    <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="home__projects__project__link">
+    const hasLink = Boolean(project.link && project.link.trim());
+    const heading = `
       <h2 class="home__projects__project__title"
           data-scroll=""
           data-scroll-direction="horizontal"
@@ -51,29 +51,36 @@ const buildProjectSection = (templateCheerio, set, setIndex) => {
             ${project.title}
           </div>
         </span>
-      </h2>
-    </a>`;
+      </h2>`;
 
-    const ctaLabel = project.link.includes("github.com")
-      ? "GitHub"
-      : "Live Site";
+    const title = hasLink
+      ? `
+    <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="home__projects__project__link">${heading}
+    </a>`
+      : `
+    <div class="home__projects__project__link">${heading}
+    </div>`;
+
     const badges = (project.tags || [])
       .map((tag) => `<span class="badge">${tag}</span>`)
       .join("");
-
-    const meta = `
-    <div class="project__meta">
-      <p class="project__desc">${project.description}</p>
-      <div class="project__footer">
-        <div class="project__badges">${badges}</div>
+    const cta = hasLink
+      ? `
         <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project__cta">
-          <span>${ctaLabel}</span>
+          <span>${project.link.includes("github.com") ? "GitHub" : "Live Site"}</span>
           <span class="share-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M13.337 7.845l-7.173 7.173-1.178-1.179 7.172-7.172H5.837V5h9.166v9.167h-1.666V7.845z" fill="currentColor"/>
             </svg>
           </span>
-        </a>
+        </a>`
+      : "";
+
+    const meta = `
+    <div class="project__meta">
+      <p class="project__desc">${project.description}</p>
+      <div class="project__footer">
+        <div class="project__badges">${badges}</div>${cta}
       </div>
     </div>`;
 
