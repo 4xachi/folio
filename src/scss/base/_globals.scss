@@ -1,8 +1,18 @@
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --col-accent: #{$col-orange};
+}
+
 html {
   font-size: calc(100vw / 1440 * 10);
   overscroll-behavior: none;
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
+
+  @include media(">LGdesktop") {
+    font-size: 13.33px;
+  }
 
   @include media("<=phone") {
     font-size: calc(100vw / 550 * 10);
@@ -24,6 +34,12 @@ body {
 }
 
 /*! loconative-scroll v1.0.2 | MIT License | https://github.com/quentinhocde/loconative-scroll */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --col-accent: #{$col-orange};
+}
+
 html {
   scroll-behavior: initial;
 }
@@ -90,5 +106,29 @@ body {
 @keyframes blinker {
   50% {
     opacity: 0;
+  }
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--col-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__inner,
+  .flash,
+  .c-infinite .c-link__inner {
+    animation: none !important;
+  }
+
+  .hero__hover,
+  .c-button,
+  .c-link__inner,
+  .slide-up,
+  .slide-up::before,
+  .cert__card,
+  .cert__summary__icon {
+    transition-duration: 0.01ms !important;
   }
 }

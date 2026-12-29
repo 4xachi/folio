@@ -8,15 +8,22 @@
   border: 2px solid $col-boulder;
   border-radius: 45px;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    transform 160ms var(--ease-out);
 
-  &:hover {
-    @media (any-pointer: fine) {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
       border-color: $col-orange;
       color: $col-black;
       background: $col-orange;
       font-weight: 500;
     }
+  }
+
+  &:active {
+    transform: scale(0.97);
   }
 
   .c-link {
@@ -30,7 +37,7 @@
       display: flex;
       transform: translateY(0);
       // transition: transform 0.3s ease-out;
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: transform 260ms var(--ease-out);
       margin-right: 2px;
 
       > span {
@@ -51,8 +58,8 @@
     }
   }
 
-  &:hover {
-    @media (any-pointer: fine) {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
       .c-link__inner {
         transform: translateY(-100%);
       }

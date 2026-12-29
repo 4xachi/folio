@@ -171,11 +171,23 @@
           }
         }
 
+        &__top.desktop.overflow {
+          @include media("<=phone") {
+            display: none;
+          }
+        }
+
         &__bottom {
           justify-content: space-between;
 
           @include media(">tablet") {
             display: flex;
+          }
+
+          &.overflow {
+            @include media("<=tablet") {
+              display: block;
+            }
           }
         }
 
@@ -196,13 +208,13 @@
           flex-direction: column;
 
           @include media("<=tablet") {
-            max-width: 55rem;
+            max-width: min(100%, 540px);
             padding-bottom: 0;
           }
 
           @include media("<=phone") {
-            max-width: 255px;
-            margin-left: auto;
+            max-width: 100%;
+            margin-left: 0;
           }
         }
       }
@@ -506,7 +518,7 @@
     }
 
     &__role {
-      font-size: 1.8rem;
+      font-size: clamp(16px, 1.8rem, 22px);
       font-weight: 600;
       color: $col-gray;
       margin-bottom: 0.4rem;
@@ -536,6 +548,66 @@
         font-weight: 500;
       }
     }
+
+    &__list {
+      @extend %description-16;
+      list-style: none;
+      max-width: 95rem;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      text-align: left;
+      color: $col-gray;
+      line-height: 1.65;
+
+      @include media(">tablet") {
+        margin: 0 auto;
+      }
+
+      li {
+        position: relative;
+        padding-left: 2rem;
+
+        &::before {
+          content: "—";
+          position: absolute;
+          left: 0;
+          color: $col-boulder;
+        }
+      }
+
+      span {
+        color: $col-white;
+        font-weight: 500;
+      }
+    }
+
+    &__tags {
+      max-width: 95rem;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 2rem;
+      text-align: left;
+
+      @include media(">tablet") {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .badge {
+        font-size: clamp(11px, 1.1rem, 13px);
+        line-height: 1.2;
+        color: $col-gray;
+        border: 1px solid rgba($col-boulder, 0.35);
+        padding: 4px 10px;
+        border-radius: 2px;
+      }
+    }
   }
 
   &__certificates {
@@ -559,10 +631,88 @@
       }
     }
 
+    .cert__disclosure {
+      border-radius: 4px;
+
+      &::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+      }
+
+      &:not([open])::details-content {
+        block-size: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        &::details-content {
+          transition: block-size 300ms var(--ease-out),
+            content-visibility 300ms allow-discrete;
+        }
+      }
+    }
+
+    .cert__summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      min-height: 52px;
+      padding: 1.6rem 2rem;
+      background: #161616;
+      border: 1px solid rgba($col-boulder, 0.25);
+      border-radius: 4px;
+      cursor: pointer;
+      color: $col-gray;
+      font-size: clamp(14px, 1.5rem, 16px);
+      line-height: 1.4;
+      transition: border-color 180ms var(--ease-out),
+        background-color 180ms var(--ease-out),
+        color 180ms var(--ease-out);
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          border-color: rgba($col-orange, 0.6);
+          background: #1a1a1a;
+          color: $col-white;
+        }
+      }
+
+      &__icon {
+        display: inline-flex;
+        flex-shrink: 0;
+        color: $col-orange;
+        transition: transform 200ms var(--ease-out);
+      }
+
+      &__text {
+        flex: 1;
+      }
+
+      &__count {
+        flex-shrink: 0;
+        margin-left: auto;
+        font-size: clamp(11px, 1.2rem, 13px);
+        color: $col-boulder;
+        border: 1px solid rgba($col-boulder, 0.3);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+    }
+
+    .cert__disclosure[open] > .cert__summary .cert__summary__icon {
+      transform: rotate(90deg);
+    }
+
     .cert__grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 2.4rem;
+      margin-top: 2.4rem;
 
       @include media(">phone") {
         grid-template-columns: repeat(2, 1fr);
@@ -655,7 +805,7 @@
     }
 
     .cert__issuer {
-      font-size: 1.1rem;
+      font-size: clamp(11px, 1.1rem, 13px);
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: $col-boulder;
@@ -671,6 +821,8 @@
   }
 
   &__contact {
+    padding-top: 64px;
+
     @include media(">tablet") {
       padding-top: 16rem;
     }
@@ -751,7 +903,7 @@
             left: 0;
             overflow: hidden;
             transform: translateY(100%);
-            transition: transform 275ms ease;
+            transition: transform 260ms var(--ease-out);
             display: none;
 
             @media (any-pointer: fine) {
@@ -764,7 +916,7 @@
               white-space: nowrap;
               color: $col-orange;
               transform: translateY(-100%);
-              transition: transform 275ms ease;
+              transition: transform 260ms var(--ease-out);
             }
           }
         }
@@ -783,25 +935,29 @@
       text-align: center;
 
       @include media("<=phone") {
-        max-width: 255px;
+        padding-left: 1.6rem;
+        padding-right: 1.6rem;
+        max-width: 100%;
         width: 100%;
         text-align: left;
-        margin-left: auto;
+        margin-left: 0;
         word-break: break-word;
       }
 
       .to-copy {
-        display: none;
-
-        @media (any-pointer: fine) {
-          display: block;
-          opacity: 0;
-          text-transform: uppercase;
-          transform: translateY(100%);
-          transition: opacity 0.3s, transform 0.3s;
-        }
+        display: block;
+        opacity: 0;
+        text-transform: uppercase;
+        transform: translateY(8px);
+        transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+        pointer-events: none;
 
         @extend %description-16;
+
+        &.is-copied {
+          opacity: 1;
+          transform: translateY(0);
+        }
 
         span {
           padding: 5px 8px;
@@ -819,22 +975,26 @@
         color: $col-gray;
         padding: 0;
         margin-bottom: 1.6rem;
+        transition: color 180ms var(--ease-out), transform 160ms var(--ease-out);
 
         @include media("<=tablet") {
+          font-size: clamp(20px, 5vw, 32px);
           text-align: left;
         }
 
-        @media (any-pointer: fine) {
+        @media (hover: hover) and (pointer: fine) {
           &:hover {
             color: $col-orange;
+
+            & + .to-copy {
+              transform: translateY(0);
+              opacity: 1;
+            }
           }
         }
 
-        &:hover {
-          &+.to-copy {
-            transform: translateY(0);
-            opacity: 1;
-          }
+        &:active {
+          transform: scale(0.98);
         }
       }
     }
@@ -852,14 +1012,16 @@
     }
 
     @include media("<=tablet") {
-      margin-left: auto;
-      max-width: 40rem;
+      padding-left: 4rem;
+      padding-right: 4rem;
+      margin-left: 0;
+      max-width: 100%;
       width: 100%;
     }
 
     @include media("<=phone") {
-      max-width: 255px;
-      width: 100%;
+      padding-left: 1.6rem;
+      padding-right: 1.6rem;
     }
 
     &__left {
@@ -915,12 +1077,8 @@
           margin-left: auto;
 
           @include media("<=tablet") {
-            max-width: 40rem;
-            width: 100%;
-          }
-
-          @include media("<=phone") {
-            max-width: 255px;
+            margin-left: 0;
+            max-width: 100%;
             width: 100%;
           }
 

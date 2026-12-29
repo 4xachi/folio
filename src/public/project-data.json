@@ -4,6 +4,7 @@
     "title": "DEVJ RESUME — AI-POWERED RESUME BUILDER",
     "role": "Lead Dev / <br /> Full-Stack Engineering",
     "description": "Privacy-first, AI-powered resume builder with PDF parsing, customizable templates, and automated content refinement.",
+    "tags": ["React", "TypeScript", "Gemini AI", "PDF Parsing"],
     "link": "https://devj-resume.onrender.com/"
   },
   {
@@ -11,6 +12,7 @@
     "title": "DEVJ QR — ALL-IN-ONE QR DESIGN STUDIO",
     "role": "Lead Dev / <br /> Frontend & Product Engineering",
     "description": "Browser-first QR code design studio featuring brand-aware customization, live scan verification, QR Vault, and professional exports.",
+    "tags": ["React", "TypeScript", "Canvas / SVG", "PWA"],
     "link": "https://devj-qr.onrender.com/"
   },
   {
@@ -18,6 +20,7 @@
     "title": "DEVJ WORKSPACE — ENCRYPTED REAL-TIME WORKSPACE",
     "role": "Lead Dev / <br /> Systems & Full-Stack Architecture",
     "description": "Private cross-device personal workspace with Socket.IO real-time sync, PostgreSQL full-text search, Argon2id PIN + device pairing, and AES-256-GCM encrypted offline drafts.",
+    "tags": ["React 19", "Fastify 5", "PostgreSQL", "Socket.IO", "Web Crypto"],
     "link": "https://github.com/4xachi/DevJ-Workspace"
   },
   {
@@ -25,6 +28,7 @@
     "title": "FIBERBLAZE WFM — UNIFIED FTTH DISPATCH & FIELD OPS",
     "role": "Lead Dev / <br /> Full-Stack & Mobile Systems",
     "description": "Workforce management platform unifying FTTH field dispatch, Cavite 3D navigation, offline-capable field execution, and a companion mobile technician APK.",
+    "tags": ["Next.js", "TypeScript", "3D Maps", "Offline Sync", "Android APK"],
     "link": "https://github.com/4xachi/wfm"
   },
   {
@@ -32,6 +36,7 @@
     "title": "OJTRACK — INTELLIGENT OJT & INTERNSHIP TRACKER",
     "role": "Lead Dev / <br /> Mobile & Systems Architecture",
     "description": "Architected an offline-first Flutter application featuring dynamic completion date projection, high-performance liquid glass UI, SQLite engine, and Gemini AI activity note polishing.",
+    "tags": ["Flutter", "SQLite", "Gemini AI", "Offline-First"],
     "link": "https://ojtrack-ph.onrender.com/"
   },
   {
@@ -39,6 +44,7 @@
     "title": "EVYM HUMANIZER — AI CONTENT REWRITER",
     "role": "Lead Dev / <br /> Full-Stack & AI Engineering",
     "description": "Developed a system to rewrite AI-generated content into natural human patterns, resulting in a 25% increase in user engagement for client projects.",
+    "tags": ["Python", "NLP", "REST API", "AI Pipelines"],
     "link": "https://github.com/4xachi/evym-humanizer"
   }
 ]

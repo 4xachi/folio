@@ -5,7 +5,7 @@
   word-break: break-word;
 
   @include media("<=phone") {
-    font-size: 160px;
+    font-size: clamp(68px, 21vw, 132px);
   }
 }
 
@@ -15,7 +15,7 @@
   letter-spacing: -0.025em;
 
   @include media("<=phone") {
-    font-size: 80px;
+    font-size: clamp(44px, 14vw, 76px);
     word-break: break-word;
   }
 }

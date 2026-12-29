@@ -54,29 +54,34 @@ const buildProjectSection = (templateCheerio, set, setIndex) => {
       </h2>
     </a>`;
 
-    const button = `
-    <div class="project__link">
-      <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="c-button">
-        <span class="c-link">
-          <span class="c-link__inner">
-            <span>
-              Visit Site
-              <span class="share-icon">
-                <svg width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M13.337 7.845l-7.173 7.173-1.178-1.179 7.172-7.172H5.837V5h9.166v9.167h-1.666V7.845z" fill="#777"/>
-                </svg>
-              </span>
-            </span>
+    const ctaLabel = project.link.includes("github.com")
+      ? "GitHub"
+      : "Live Site";
+    const badges = (project.tags || [])
+      .map((tag) => `<span class="badge">${tag}</span>`)
+      .join("");
+
+    const meta = `
+    <div class="project__meta">
+      <p class="project__desc">${project.description}</p>
+      <div class="project__footer">
+        <div class="project__badges">${badges}</div>
+        <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project__cta">
+          <span>${ctaLabel}</span>
+          <span class="share-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13.337 7.845l-7.173 7.173-1.178-1.179 7.172-7.172H5.837V5h9.166v9.167h-1.666V7.845z" fill="currentColor"/>
+            </svg>
           </span>
-        </span>
-      </a>
+        </a>
+      </div>
     </div>`;
 
     // Build project block
     const projectEl = `<div class="home__projects__project ${scrollDirection}">
       ${label}
       ${title}
-      ${button}
+      ${meta}
     </div>`;
     projectsSection.append(projectEl);
   });

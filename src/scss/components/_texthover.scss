@@ -13,25 +13,77 @@
     }
   }
 
-  .project__link {
+  .project__meta {
+    padding-bottom: 3.6rem;
+    max-width: 72rem;
+
     @include media("<=phone") {
+      padding-bottom: 2.8rem;
     }
-    text-align: right;
-    padding-right: 5rem;
-    padding-bottom: 3.1rem;
+  }
 
-    @include media(">phone") {
-      display: none;
-    }
+  .project__desc {
+    @extend %description-16;
+    color: $col-gray;
+    max-width: 68ch;
+    line-height: 1.5;
+    margin-bottom: 1.6rem;
+  }
 
-    .c-button .c-link__inner > span {
-      margin-top: -4px;
-      display: block;
+  .project__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem 2rem;
+  }
+
+  .project__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding: 0;
+    margin: 0;
+
+    .badge {
+      font-size: clamp(11px, 1.1rem, 13px);
+      line-height: 1.2;
+      color: $col-gray;
+      border: 1px solid rgba($col-boulder, 0.35);
+      padding: 4px 10px;
+      border-radius: 2px;
     }
+  }
+
+  .project__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    font-family: $font-sauce;
+    font-size: clamp(12px, 1.3rem, 14px);
+    font-weight: 500;
+    color: $col-gray;
+    text-decoration: none;
+    transition: color 180ms var(--ease-out), transform 160ms var(--ease-out);
 
     .share-icon {
-      position: relative;
-      top: 0.3rem;
+      display: inline-flex;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: $col-orange;
+
+        .share-icon {
+          transform: translate(2px, -2px);
+        }
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
     }
   }
 
@@ -48,7 +100,7 @@
     padding-right: 2.2rem;
 
     p {
-      transition: color 0.3s;
+      transition: color 240ms var(--ease-out);
     }
 
     @include media(">tablet") {
@@ -63,42 +115,8 @@
     }
   }
 
-  .project__badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    justify-content: flex-end;
-    padding-right: 2.2rem;
-    margin-top: 1.2rem;
-    margin-bottom: 0.4rem;
-
-    @include media(">tablet") {
-      padding-right: 17.2rem;
-    }
-
-    .badge {
-      font-size: 1.1rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: $col-gray;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 0.3rem 0.8rem;
-      border-radius: 2px;
-      transition: border-color 0.3s, color 0.3s;
-
-      &:hover {
-        color: $col-white;
-        border-color: rgba(255, 255, 255, 0.4);
-      }
-    }
-  }
-
   &__link {
-    pointer-events: none;
-
-    @media (any-pointer: fine) {
-      pointer-events: auto;
-    }
+    pointer-events: auto;
 
     &.gradient {
       .title__main {
@@ -148,7 +166,7 @@
         left: 0;
         overflow: hidden;
         transform: translateY(100%);
-        transition: transform 275ms ease;
+        transition: transform 260ms var(--ease-out);
 
         @media (any-pointer: fine) {
           display: inline-block;
@@ -159,7 +177,7 @@
           content: attr(data-content);
           color: $col-orange;
           transform: translateY(-100%);
-          transition: transform 275ms ease;
+          transition: transform 260ms var(--ease-out);
 
           @include media(">tablet") {
             white-space: nowrap;
@@ -190,16 +208,24 @@
     }
     text-transform: uppercase;
     padding-top: 6.4rem;
-    padding-bottom: 4.5rem;
+    padding-bottom: 2rem;
+
+    @include media("<=tablet") {
+      line-height: 1.06;
+    }
 
     @include media("<=phone") {
       padding-top: 3.2rem;
       padding-bottom: 2.4rem;
-      line-height: 0.9;
+      line-height: 1.06;
     }
     .inline-ovh {
       display: inline-flex;
       overflow: hidden;
+
+      @include media("<=tablet") {
+        padding-bottom: 0.08em;
+      }
     }
   }
 }

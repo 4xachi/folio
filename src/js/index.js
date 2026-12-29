@@ -10,7 +10,12 @@ const toContactButtons = document.querySelectorAll(".contact-scroll");
 const footer = document.getElementById("js-footer");
 const scrollEl = document.querySelector("[data-scroll-container]");
 const emailButton = document.querySelector("button.email");
+const toCopyWrap = document.querySelector(".to-copy");
 const toCopyText = document.querySelector(".to-copy span");
+const certDisclosure = document.querySelector(".cert__disclosure");
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 // const body = document.body;
 const time = new Time();
 
@@ -67,42 +72,64 @@ export default class Home {
     emailButton.addEventListener("click", (e) => {
       copyText(e);
       toCopyText.textContent = "copied";
+      if (toCopyWrap) {
+        toCopyWrap.classList.add("is-copied");
+      }
 
       setTimeout(() => {
         toCopyText.textContent = "Click To Copy";
+        if (toCopyWrap) {
+          toCopyWrap.classList.remove("is-copied");
+        }
       }, 2000);
     });
+
+    if (certDisclosure) {
+      certDisclosure.addEventListener("toggle", () => {
+        this.locomotive.update();
+        ScrollTrigger.refresh();
+        setTimeout(() => {
+          this.locomotive.update();
+          ScrollTrigger.refresh();
+        }, 320);
+      });
+    }
   }
 
   homeIntro() {
-    const tl = gsap.timeline();
-
-    gsap.to(scrollEl, {
+    gsap.set(scrollEl, {
       autoAlpha: 1,
     });
 
+    if (prefersReducedMotion) {
+      gsap.set(".hero__title .overflow", { overflow: "unset" });
+      return;
+    }
+
+    const tl = gsap.timeline();
+
     tl.from(".home__nav", {
-      duration: 0.5,
-      delay: 0.3,
+      duration: 0.45,
+      delay: 0.15,
       opacity: 0,
       yPercent: -100,
-      ease: "power4.out",
+      ease: "power3.out",
     })
       .from(".hero__title [title-overflow]", {
-        duration: 0.7,
+        duration: 0.65,
         yPercent: 100,
         stagger: {
-          amount: 0.2,
+          amount: 0.18,
         },
-        ease: "power4.out",
+        ease: "power3.out",
       })
       .from(
         ".hero__title .bottom__right",
         {
-          duration: 1,
-          yPercent: 100,
+          duration: 0.75,
+          yPercent: 60,
           opacity: 0,
-          ease: "power4.out",
+          ease: "power3.out",
         },
         "<20%"
       )
@@ -110,23 +137,29 @@ export default class Home {
       .from(
         ".hero__title .mobile",
         {
-          duration: 0.7,
-          yPercent: 100,
+          duration: 0.65,
+          yPercent: 60,
           stagger: {
-            amount: 0.2,
+            amount: 0.18,
           },
-          ease: "power4.out",
+          ease: "power3.out",
         },
-        "-=1.4"
+        "-=1.0"
       );
   }
 
   homeAnimations() {
     gsap.to(".home__projects__line", { autoAlpha: 1 });
+
+    if (prefersReducedMotion) {
+      return;
+    }
+
     gsap.utils.toArray(".home__projects__line").forEach((el) => {
       const line = el.querySelector("span");
       gsap.from(line, {
-        duration: 1.5,
+        duration: 0.8,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: el,
           scroller: "[data-scroll-container]",
@@ -141,34 +174,34 @@ export default class Home {
           trigger: el,
           scroller: "[data-scroll-container]",
         },
-        duration: 1.5,
-        yPercent: 100,
+        duration: 0.7,
+        yPercent: 40,
         opacity: 0,
-        ease: "power4.out",
+        ease: "power3.out",
       });
     });
 
     if (window.innerWidth <= 768) {
       gsap.utils.toArray(".home__projects__project").forEach((el) => {
         const text = el.querySelector(".title__main");
-        const link = el.querySelector(".project__link");
-        gsap.from([text, link], {
+        const meta = el.querySelector(".project__meta");
+        gsap.from([text, meta].filter(Boolean), {
           scrollTrigger: {
             trigger: el,
             scroller: "[data-scroll-container]",
           },
-          duration: 1.5,
-          yPercent: 100,
+          duration: 0.75,
+          yPercent: 40,
           stagger: {
-            amount: 0.2,
+            amount: 0.12,
           },
-          ease: "power4.out",
+          ease: "power3.out",
         });
       });
 
       const awardsTl = gsap.timeline({
         defaults: {
-          ease: "power1.out",
+          ease: "power3.out",
         },
         scrollTrigger: {
           trigger: ".home__awards",
@@ -176,11 +209,11 @@ export default class Home {
         },
       });
       awardsTl.from(".awards__title span", {
-        duration: 1,
+        duration: 0.7,
         opacity: 0,
-        yPercent: 100,
+        yPercent: 60,
         stagger: {
-          amount: 0.2,
+          amount: 0.15,
         },
       });
     }
@@ -197,26 +230,9 @@ export default class Home {
             toggleActions: "play none none reverse",
             start: "top 85%",
           },
-          duration: 1,
+          duration: 0.7,
           opacity: 0,
-          yPercent: 100,
-          stagger: 0.15,
-          ease: "power4.out",
-        });
-      }
-
-      const certCards = certSection.querySelectorAll(".cert__card");
-      if (certCards.length) {
-        gsap.from(certCards, {
-          scrollTrigger: {
-            trigger: ".cert__grid",
-            scroller: "[data-scroll-container]",
-            toggleActions: "play none none reverse",
-            start: "top 85%",
-          },
-          duration: 0.9,
-          opacity: 0,
-          y: 60,
+          yPercent: 60,
           stagger: 0.1,
           ease: "power3.out",
         });
@@ -225,6 +241,10 @@ export default class Home {
   }
 
   heroTextAnimation() {
+    if (prefersReducedMotion) {
+      return;
+    }
+
     gsap.to(".hero__title__dash.desktop", {
       scrollTrigger: {
         trigger: ".hero__title",
